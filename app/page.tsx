@@ -1,4 +1,4 @@
-const APK_URL = 'https://github.com/KADIR-hub83/RajDarbar-Android-APK/releases/download/v1.0.1/RAJDARBARMatka.apk';
+const APK_URL = 'https://github.com/KADIR-hub83/RajDarbar-Android-APK/releases/download/v1.0.2/rajdarbarmatka.apk';
 
 export default function Home() {
   return (
