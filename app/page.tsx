@@ -6,8 +6,37 @@ import { useEffect, useState } from 'react';
 const APK_URL =
   'https://rajdarbarmatka.vercel.app/RajDarBarMatka.apk';
 
+
+
 export default function Home() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+
+    const [referralCode, setReferralCode] = useState('');
+
+useEffect(() => {
+  const params = new URLSearchParams(window.location.search);
+  const ref = params.get('ref');
+
+  if (ref) {
+    const normalized = ref
+      .trim()
+      .toUpperCase()
+      .replace(/[^A-Z0-9]/g, '')
+      .slice(0, 20);
+
+    setReferralCode(normalized);
+  }
+}, []);
+
+const copyReferralCode = async () => {
+  if (!referralCode) return;
+
+  try {
+    await navigator.clipboard.writeText(`RDREF:${referralCode}`);
+  } catch {
+    // Clipboard unavailable; manual referral code remains visible.
+  }
+};
 
   useEffect(() => {
     let saved: string | null = null;
@@ -60,7 +89,12 @@ export default function Home() {
           >
             {theme === 'dark' ? '☀' : '☾'}
           </button>
-          <a className="nav-download" href={APK_URL} download="rajdarbarmatka.apk">
+        <a
+  className="nav-download"
+  href={APK_URL}
+  download="rajdarbarmatka.apk"
+  onClick={copyReferralCode}
+>
             डाउनलोड APK <span>↓</span>
           </a>
         </div>
@@ -69,6 +103,16 @@ export default function Home() {
       {/* HERO */}
       <section className="hero shell" id="home">
         <div className="hero-copy">
+          {referralCode && (
+  <div className="referral-box">
+    <p>🎁 आपको referral invitation मिला है!</p>
+    <strong>Referral Code: {referralCode}</strong>
+    <p>APK डाउनलोड करें और Signup के समय यह कोड इस्तेमाल करें।</p>
+    <button type="button" onClick={copyReferralCode}>
+      Referral Code कॉपी करें
+    </button>
+  </div>
+)}
           <div className="eyebrow">
             <span className="dot" /> राज दरबार • ANDROID ऐप
           </div>
@@ -82,7 +126,12 @@ export default function Home() {
             फ्री वर्चुअल पॉइंट्स — सब कुछ एक ही जगह।
           </p>
        <div className="actions" id="download">
-  <a className="primary download-green" href={APK_URL} download="rajdarbarmatka.apk">
+<a
+  className="primary download-green"
+  href={APK_URL}
+  download="rajdarbarmatka.apk"
+  onClick={copyReferralCode}
+>
     <span className="download-icon animated-download">↓</span>
     <span>
       Android के लिए डाउनलोड करें
@@ -222,7 +271,12 @@ export default function Home() {
             </h2>
             <p>Android APK सीधे अपने फ़ोन में डाउनलोड करें।</p>
           </div>
-          <a className="primary light-primary" href={APK_URL} download="rajdarbarmatka.apk">
+     <a
+  className="primary light-primary"
+  href={APK_URL}
+  download="rajdarbarmatka.apk"
+  onClick={copyReferralCode}
+>
             <span className="download-icon">↓</span>
             <span>
               APK डाउनलोड करें
