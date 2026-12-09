@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
 const APK_URL =
-  'https://github.com/KADIR-hub83/RajDarbar-Android-APK/releases/download/v1.0.3/RajDarBarMatka.apk';
+  'https://rajdarbarmatka.vercel.app/RajDarBarMatka.apk';
 
 export default function Home() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
