@@ -103,17 +103,27 @@ const copyReferralCode = async () => {
       {/* HERO */}
       <section className="hero shell" id="home">
         <div className="hero-copy">
-          {referralCode && (
+{referralCode && (
   <div className="referral-box">
     <p>🎁 आपको referral invitation मिला है!</p>
+
     <strong>Referral Code: {referralCode}</strong>
-    <p>APK डाउनलोड करें और Signup के समय यह कोड इस्तेमाल करें।</p>
+
+    <p>APK डाउनलोड करें। Signup के समय कोड अपने आप भरने की कोशिश करेगा।</p>
+
     <button type="button" onClick={copyReferralCode}>
       Referral Code कॉपी करें
     </button>
+
+    <a
+      href={APK_URL}
+      download="RajDarBarMatka.apk"
+      onClick={copyReferralCode}
+    >
+      APK डाउनलोड करें
+    </a>
   </div>
-)}
-          <div className="eyebrow">
+)}       <div className="eyebrow">
             <span className="dot" /> राज दरबार • ANDROID ऐप
           </div>
           <h1>
